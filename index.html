@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" style="--accent:#2563eb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ontario Land Transfer Tax · Free Open-Source Calculator</title>
+<meta name="description" content="Ontario + Toronto land transfer tax with first-time buyer rebates, bracket by bracket.">
+<meta property="og:title" content="Ontario Land Transfer Tax">
+<meta property="og:description" content="Ontario + Toronto land transfer tax with first-time buyer rebates, bracket by bracket.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/ontario-land-transfer-tax/">
+<meta property="og:image" content="https://essa-shakeel.github.io/ontario-land-transfer-tax/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/ontario-land-transfer-tax/assets/og.png">
+<meta name="theme-color" content="#2563eb">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#25 · Housing & Real Estate</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/ontario-land-transfer-tax">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Ontario Land Transfer Tax</h1>
+    <p class="lead">Ontario + Toronto land transfer tax with first-time buyer rebates, bracket by bracket.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <label class="field"><span>Purchase price</span><input type="number" name="price" value="489900" min="0" step="any"><small>The price in the agreement of purchase and sale</small></label>
+      <label class="field"><span>Property type</span><select name="type"><option value="other">Duplex, triplex or other</option><option value="single">Single-family home</option></select><small>Single-family homes pay 2.5% above $2M</small></label>
+      <label class="check"><input type="checkbox" name="firstTime" checked><span>I am a first-time buyer</span></label>
+      <label class="check"><input type="checkbox" name="toronto"><span>Property is in Toronto (adds the municipal tax)</span></label>
+      <label class="field"><span>Toronto rate schedule</span><select name="preset"><option value="current">Closing on or after April 1, 2026</option><option value="prior">Closing before April 1, 2026</option></select><small>Used only when Toronto is ticked</small></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Tax by band</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Ontario charges land transfer tax in marginal bands. Each band taxes only the slice of the price that falls inside it: <code>tax = sum of (slice in band x band rate)</code>. The bands are 0.5% to $55,000, 1% to $250,000, 1.5% to $400,000 and 2% to $2,000,000. Single-family homes pay 2.5% on the part above $2,000,000. Other property pays 2% on everything above $400,000.</p>
+    <p>Toronto has its own municipal tax, charged on top of the provincial tax. It uses the same bands up to $3,000,000. Above $3,000,000 it uses higher bands: 4.4% to $4M, 5.45% to $5M, 6.5% to $10M, 7.55% to $20M and 8.6% above that for closings on or after April 1, 2026. The preset before that date uses 3.5% to 7.5%.</p>
+    <p>First-time buyers get a refund of up to $4,000 for the Ontario tax and up to $4,475 for the Toronto tax. Each refund is the lesser of the tax it refunds and its maximum, so the net tax is never below zero. <code>net = total tax - rebates</code>.</p>
+    <p>Limits: the calculator covers a single purchase by one buyer at a time. It does not include the rules for trusts, corporations, non-resident buyers, rebates for new homes, or leasehold and assignment cases. Figures are editable; verify them for the current year with the Ontario and City of Toronto websites before you close.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/ontario-land-transfer-tax">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Ontario tax by marginal band, with the band-by-band table",
+    "Single-family and other property rates, including the 2.5% band above $2M for single-family homes",
+    "Optional Toronto municipal tax with the April 1, 2026 bands and the prior schedule",
+    "First-time buyer rebates capped at $4,000 Ontario and $4,475 Toronto",
+    "Total tax, rebates, net tax and effective rate on one screen"
+  ],
+  "how": "Each band taxes only the slice of the price inside it: `tax = sum(slice x band rate)`. Rebates are `min(tax, maximum)` for each tax, and `net = total - rebates`. All bands and rebate maximums are in one RATES object in calc.js, marked to verify current rules.",
+  "topics": ["land-transfer-tax", "ontario", "toronto", "real-estate", "personal-finance"]
+}
